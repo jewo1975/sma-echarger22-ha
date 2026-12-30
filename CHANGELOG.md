@@ -1,17 +1,17 @@
 # Changelog
 
-## 0.3.1 – Marketplace release candidate
+## 0.3.1 – Initial public release
 - Hardened host/credential/interval validation, fixed request bodies and authorization, duplicate JSON and measurement rejection, bounded token reuse.
 - Additional regression tests (39 functional tests and 19 offline security cases).
 - Independent integration icon and explicit grid sensor icons, Marketplace metadata, MIT license, English and German README, security policy and GitHub validation workflows.
-- All 48 existing entities retain their IDs. Confirm the new version on real HA and pass GitHub validation before catalog submission.
+- All 48 existing entities retain their IDs. Maintainer hardware smoke test and GitHub Marketplace, Hassfest and offline test workflows passed. Catalog acceptance is still pending.
 
 ## 0.3.0 – Testversion
 - Neun Sensoren für den Netzanschlusspunkt, gruppiert als separates Gerät.
 - Sieben direkt beobachtete Messwerte und zwei abgeleitete positive Netzbezugs-/Einspeiseleistungen.
 - Feste, optionale GET-Abfrage an den beobachteten Dashboard-Endpunkt. Gleiche lokale Anmeldung und TLS-Prüfung; keine Schreibbefehle.
 - Strenge Gruppen-, Messwert- und Einheitenprüfung, keine erfundenen Nullwerte bei fehlenden Daten.
-- 30 Funktions-/Flowtests und 19 Offline-Sicherheitstests bestanden. Praxistest der neuen Version unter HAOS steht aus.
+- 30 Funktions-/Flowtests und 19 Offline-Sicherheitstests bestanden. Praxistest dieser Version unter HAOS wurde erfolgreich durchgeführt.
 
 ## 0.2.3 – Testversion
 - Anzeigename: SMA eCharger 22, weiterhin ausschließlich lesender Zugriff.

@@ -26,7 +26,7 @@ Read your SMA eCharger 22 locally over HTTPS in Home Assistant. No cloud account
 
 ## Compatibility and status
 
-Tested hardware: SMA eCharger 22 (EVC22-3AC-20, firmware 2.7.31.R) with a Sunny Home Manager 2.0. Version 0.3.0 was confirmed on real HAOS with all 48 entities; 0.3.1 includes additional defensive validation. This is an early community test release, not a fully certified product. Other firmware, devices and configurations haven't been verified. Three-phase, single-phase surplus charging, paused and disconnected states have been observed on real hardware. Plant telemetry is optional and may be absent on other configurations. Two-phase charging is simulated in tests.
+Tested hardware: SMA eCharger 22 (EVC22-3AC-20, firmware 2.7.31.R) with a Sunny Home Manager 2.0. Version 0.3.0 was confirmed on real HAOS with all 48 entities. For 0.3.1 the maintainer also reported successful live single-phase charging, grid readings and diagnostic/status updates, with no new errors observed. This is an early community release, not a fully certified product. Other firmware, devices and configurations haven't been verified. Three-phase, single-phase surplus charging, paused and disconnected states have been observed on real hardware. Plant telemetry is optional and may be absent on other configurations. Two-phase charging is simulated in tests.
 
 For the first Marketplace release, the minimum Home Assistant version is conservatively set to 2026.12.0. Older versions aren't supported without additional testing.
 
@@ -36,7 +36,7 @@ For the first Marketplace release, the minimum Home Assistant version is conserv
 [![Open in Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=jewo1975&repository=sma-echarger22-ha&category=integration)
 <!-- MARKDOWN FOR GITHUB ONLY -->
 
-After the repository is published, open Settings → Marketplace → Add from link and enter `https://github.com/jewo1975/sma-echarger22-ha`; select Integration. A GitHub connection in the Marketplace is needed for custom repositories not yet listed in the default catalog. Download the integration and restart if requested.
+Open Settings → Marketplace → Add from link and enter `https://github.com/jewo1975/sma-echarger22-ha`; select Integration. A GitHub connection in the Marketplace is needed for custom repositories not yet listed in the default catalog. Download the integration and restart if requested.
 
 For a manual installation copy the entire `custom_components/sma_echarger22` folder into your Home Assistant configuration directory and restart. Back up your HA configuration before updates. Existing users keep the same domain and entity unique IDs; do not remove your existing entry.
 
@@ -63,6 +63,6 @@ python3 -m unittest discover -s tests -v
 python3 tests/audit_security.py
 ```
 
-OpenSSL is required for offline local TLS mocks. For 0.3.1, 39 functional/config-flow tests and 19 security regression cases passed locally. The GitHub Marketplace validation and hassfest checks are configured but must run on GitHub before catalog submission. The 0.3.1 hardware regression test is still pending. No third-party security certification or penetration test of SMA firmware is claimed.
+OpenSSL is required for offline local TLS mocks. For 0.3.1, 39 functional/config-flow tests and 19 security regression cases passed locally. The official GitHub Marketplace validation and hassfest checks passed, as did the offline test matrix on Python 3.12, 3.13 and 3.14. A live hardware smoke test was also successful, as reported by the maintainer. See [GitHub Actions](https://github.com/jewo1975/sma-echarger22-ha/actions). No third-party security certification or penetration test of SMA firmware is claimed.
 
 [Detailed German documentation and channel mapping](README.de.md) · [Changelog](CHANGELOG.md) · [Security report](SECURITY-AUDIT.md) · [MIT license](LICENSE).

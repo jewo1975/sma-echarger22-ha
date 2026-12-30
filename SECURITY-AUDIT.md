@@ -31,13 +31,13 @@ Die Tests liefen lokal erfolgreich. Im getesteten Umfang wurden keine verbleiben
 
 ## Grenzen und Voraussetzungen
 
-- 0.3.0 wurde vom Betreiber auf realer SMA eCharger 22 (EVC22-3AC-20) in Home Assistant mit 48 Entitäten getestet. Der Praxistest der gehärteten 0.3.1 steht noch aus. Andere Firmwarestände und Anlagen sind nicht bestätigt.
+- 0.3.0 wurde vom Betreiber auf realer SMA eCharger 22 (EVC22-3AC-20) in Home Assistant mit 48 Entitäten getestet. Der Betreiber berichtete anschließend einen erfolgreichen Praxistest der gehärteten 0.3.1 mit einphasiger Überschussladung, Netzpunktmesswerten, Diagnose und Statusupdates ohne beobachtete neue Fehler. Andere Firmwarestände und Anlagen sind nicht bestätigt.
 - Die realen Zugangsdaten, das lokale Netzwerk und die Firmware wurden nicht angegriffen oder geprüft. Die automatisierten Tests verwenden synthetische Zugangsdaten und temporäre Testzertifikate.
 - Das Zertifikatspinning authentifiziert das konkret bestätigte Zertifikat unabhängig von öffentlicher CA, Hostnamen- und Ablaufprüfung. Beim ersten Vertrauen muss der Fingerabdruck über eine bereits vertrauenswürdige Referenz unabhängig geprüft werden. Keine automatische Annahme eines abweichenden Pins.
 - Home Assistant speichert die Zugangsdaten in seinen Konfigurationseinträgen; sie können auch in Backups enthalten sein. Dies ist kein separat verschlüsselter Passworttresor. Administratorzugang und Backups müssen geschützt sein.
 - Die Hostwahl ist eine Administratorentscheidung. Es wird keine generelle Beschränkung auf private IP-Netze erzwungen; lokale Adressen sind vorgesehen. IPv6 mit Scope-ID wird nicht unterstützt.
 - Ein dedizierter CVE-Abgleich aller HA-Abhängigkeiten sowie Bandit/Ruff und echte HA-Testumgebung waren lokal nicht verfügbar. Kein unabhängiger Penetrationstest oder Nachweis vollständiger Fehlerfreiheit.
-- Offizielle Marketplace-Validierung und hassfest sind als GitHub Actions vorbereitet, aber noch nicht erfolgreich in GitHub ausgeführt. Vor der Katalogeinreichung müssen diese Prüfungen und der reale Regressionstest abgeschlossen werden.
+- Die offiziellen Marketplace- und Hassfest-Prüfungen sowie sämtliche Offline-Tests auf Python 3.12, 3.13 und 3.14 wurden für den unveränderten Integrationscode auf GitHub erfolgreich ausgeführt. Siehe [GitHub Actions](https://github.com/jewo1975/sma-echarger22-ha/actions).
 
 ## Wiederholung
 
@@ -49,8 +49,8 @@ python3 tests/audit_security.py
 
 OpenSSL muss für die lokalen TLS-Tests installiert sein.
 
-**Freigabeempfehlung:** v0.3.1 als Testkandidat bereitstellen. Erst nach realem erfolgreichen HA-Test und grünen offiziellen GitHub-Prüfungen als reguläres Marketplace-Release veröffentlichen. Sicherheitsprobleme privat gemäß SECURITY.md melden.
+**Freigabeempfehlung:** v0.3.1 als erste öffentliche Community-Version bereitstellen; die Katalogaufnahme bedarf noch der Prüfung und Genehmigung durch das Marketplace-Team. Sicherheitsprobleme privat gemäß SECURITY.md melden.
 
 ---
 
-**English summary:** 58 local tests passed for v0.3.1 (39 functional/configuration tests, 19 dedicated security regression cases). No remaining critical issue was found within the tested scope. The tests use simulated HTTPS servers and HA interfaces. Real 0.3.1 hardware regression, official GitHub checks, and independent security/dependency audits remain pending. Certificate pinning, credential storage, and first-use verification limitations are described above. This is not a security certification or firmware penetration test.
+**English summary:** 58 local tests passed for v0.3.1 (39 functional/configuration tests, 19 dedicated security regression cases). No remaining critical issue was found within the tested scope. The tests use simulated HTTPS servers and HA interfaces. The maintainer reported a successful real-hardware smoke test of 0.3.1, and official GitHub checks passed. Independent security/dependency audits remain pending. Certificate pinning, credential storage, and first-use verification limitations are described above. This is not a security certification or firmware penetration test.

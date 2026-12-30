@@ -1,10 +1,10 @@
-# SMA eCharger 22 – Version 0.3.1 (Testversion)
+# SMA eCharger 22 – Version 0.3.1
 
 Lokale Home-Assistant-Custom-Integration für den SMA eCharger EVC22-3AC-20, entwickelt anhand der bestätigten HTTPS-API-Abfragen mit Firmware 2.7.31.R. Keine Cloud, keine Modbus-Register und keine Steuerbefehle.
 
 **Mit KI erstellt, durch den Betreiber an realer Hardware geprüft.** Unabhängiges Community-Projekt von [jewo1975](https://github.com/jewo1975); keine offizielle SMA- oder Home-Assistant-Integration. MIT-Lizenz.
  
-## Installation über den Marketplace (nach Veröffentlichung)
+## Installation über den Marketplace
 Öffne Einstellungen → Marketplace → Aus Link hinzufügen und verwende die Repository-Adresse `https://github.com/jewo1975/sma-echarger22-ha`. Bei einem noch nicht im Katalog gelisteten Repository muss ein GitHub-Konto mit dem Marketplace verbunden sein. Die Kategorie lautet Integration. Nach Installation: Einstellungen → Geräte & Dienste → Integration hinzufügen → SMA eCharger 22.
 
 Unterstützte Basisversion für die erste Veröffentlichung: Home Assistant 2026.12.0 oder neuer. Ältere Versionen sind nicht geprüft.
@@ -76,7 +76,7 @@ Die Integration verwendet nur HTTPS-POST an `/api/v1/token` (Anmeldung) und `/ap
 
 API-Antworten sind auf 64 KiB (Anmeldung und Netzanschlusspunkt) bzw. 512 KiB (Wallbox-Messungen) beschränkt. Es werden unkomprimierte Antworten angefordert; unerwartete Kompression wird abgelehnt. Nur bekannte Messkanäle und Werte innerhalb großzügiger gerätespezifischer Plausibilitätsgrenzen werden akzeptiert. Unbekannte Kanalnamen werden nicht in Diagnoseexporten ausgegeben. Kontrollzeichen und überlange Zugriffstoken werden vor ihrer Verwendung abgewiesen. Die Plausibilitätsgrenzen sind defensive Annahmen, keine vom Hersteller verifizierten Messgrenzen.
 
-Versionen bis 0.2.2 wurden mit einem realen SMA eCharger EVC22-3AC-20 unter HAOS getestet. Standby, dreiphasiges Laden, Ladepause, Abstecken und die Zertifikatbestätigung wurden beobachtet. 0.3.0 wurde auf realer HAOS-Hardware mit 48 Entitäten, Zertifikatbestätigung und allen neun Netzanschlusspunkt-Sensoren erfolgreich geprüft. 0.3.1 enthält zusätzliche Schutzmaßnahmen und ein eigenes Icon. 39 automatisierte Funktions-/Flowtests und 19 separate Offline-Sicherheitstests gegen lokale TLS-Mocks wurden bestanden. HA-Schnittstellen wurden teilweise simuliert; der Praxistest von 0.3.1 sowie die offiziellen Marketplace- und Hassfest-GitHub-Prüfungen stehen noch aus. Keine vollständige Sicherheitszertifizierung. Die Abfrage benutzt ausschließlich den vom Administrator konfigurierten Host; es wird kein separates privates Adressnetz erzwungen. Bei IPv6 werden seit 0.3.1 keine Scope-/Zonen-IDs unterstützt. Keine vollständige Sicherheitszertifizierung. Die 1- und 2-Phasen-Fälle sind bislang simuliert. 
+Versionen bis 0.2.2 wurden mit einem realen SMA eCharger EVC22-3AC-20 unter HAOS getestet. Standby, dreiphasiges Laden, Ladepause, Abstecken und die Zertifikatbestätigung wurden beobachtet. 0.3.0 wurde auf realer HAOS-Hardware mit 48 Entitäten, Zertifikatbestätigung und allen neun Netzanschlusspunkt-Sensoren erfolgreich geprüft. 0.3.1 enthält zusätzliche Schutzmaßnahmen und ein eigenes Icon. 39 automatisierte Funktions-/Flowtests und 19 separate Offline-Sicherheitstests gegen lokale TLS-Mocks wurden bestanden. HA-Schnittstellen wurden teilweise simuliert. Die offiziellen Marketplace- und Hassfest-Prüfungen sowie die Testmatrix mit Python 3.12, 3.13 und 3.14 waren erfolgreich. Der Betreiber bestätigte für 0.3.1 einen erfolgreichen Praxistest mit einphasiger Überschussladung, Netzpunktmesswerten und Statusänderungen ohne beobachtete neue Fehler. Keine vollständige Sicherheitszertifizierung. Die Abfrage benutzt ausschließlich den vom Administrator konfigurierten Host; es wird kein separates privates Adressnetz erzwungen. Bei IPv6 werden seit 0.3.1 keine Scope-/Zonen-IDs unterstützt. Zwei-Phasen-Ladung wurde bislang nur simuliert. 
 
 Mit KI erstellt; unabhängig von SMA und Home Assistant.
 
