@@ -1,0 +1,229 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "SMA eCharger 22",
+        "description": "Gib die Zugangsdaten deiner lokalen Wallbox ein. Im nächsten Schritt prüfst du das Zertifikat der Wallbox. Erst nach deiner Bestätigung werden die Zugangsdaten an die Wallbox gesendet.",
+        "data": {
+          "host": "IP-Adresse / Hostname",
+          "username": "SMA-Benutzername",
+          "password": "SMA-Passwort",
+          "interval": "Abfrageintervall (Sekunden)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Erneut anmelden",
+        "description": "Gib die Zugangsdaten deiner lokalen Wallbox ein. Im nächsten Schritt prüfst du das Zertifikat der Wallbox. Erst nach deiner Bestätigung werden die Zugangsdaten an die Wallbox gesendet.",
+        "data": {
+          "username": "SMA-Benutzername",
+          "password": "SMA-Passwort",
+          "interval": "Abfrageintervall (Sekunden)"
+        }
+      },
+      "reconfigure": {
+        "title": "Konfiguration bearbeiten",
+        "description": "Gib die Zugangsdaten deiner lokalen Wallbox ein. Im nächsten Schritt prüfst du das Zertifikat der Wallbox. Erst nach deiner Bestätigung werden die Zugangsdaten an die Wallbox gesendet.",
+        "data": {
+          "username": "SMA-Benutzername",
+          "password": "SMA-Passwort",
+          "interval": "Abfrageintervall (Sekunden)"
+        }
+      },
+      "confirm_certificate": {
+        "title": "Zertifikat der Wallbox bestätigen",
+        "description": "**Sichere Verbindung zur Wallbox {host}**\n\nDas Zertifikat ist der digitale Ausweis deiner Wallbox. Damit Home Assistant deine Anmeldedaten nicht an ein falsches Gerät sendet, musst du seine Identität bestätigen.\n\nErkannter SHA-256-Fingerabdruck:\n{fingerprint}\n\nBisher gespeicherter Fingerabdruck (— = keiner):\n{previous_fingerprint}\n\nSo prüfst du ihn: Öffne die bekannte Weboberfläche deiner Wallbox im Browser (Firefox: Schlosssymbol → Verbindungsinformationen → Zertifikat anzeigen). Vergleiche den SHA-256-Fingerabdruck vollständig. Bestätige nur bei Übereinstimmung mit einer vertrauenswürdigen Referenz. Ist der bisher gespeicherte Fingerabdruck anders, kläre die Ursache der Änderung zuerst.\n\nErst danach wird die Anmeldung gesendet. Bei einem späteren Zertifikatswechsel bleibt der Zugriff gesperrt, bis du das neue Zertifikat bewusst bestätigst.",
+        "data": {
+          "trust_certificate": "Fingerabdruck geprüft – diesem Zertifikat vertrauen"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbindung oder Antwort fehlgeschlagen",
+      "invalid_auth": "Anmeldung fehlgeschlagen oder keine Leseberechtigung",
+      "invalid_input": "Ungültige Eingabe",
+      "certificate_error": "Zertifikat konnte nicht geprüft werden oder wurde geändert. Prüfe die Wallbox und wiederhole die Einrichtung.",
+      "certificate_not_confirmed": "Zertifikat nicht bestätigt; keine Anmeldung durchgeführt."
+    },
+    "abort": {
+      "already_configured": "Wallbox ist bereits eingerichtet",
+      "reauth_successful": "Anmeldung aktualisiert",
+      "reconfigure_successful": "Konfiguration aktualisiert",
+      "certificate_not_confirmed": "Zertifikat nicht bestätigt; keine Anmeldung durchgeführt.",
+      "certificate_confirmation_expired": "Zertifikatbestätigung abgelaufen. Bitte beginne die Einrichtung erneut."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "charge_power": {
+        "name": "Ladeleistung"
+      },
+      "energy_total": {
+        "name": "Ladeenergie gesamt"
+      },
+      "session_energy": {
+        "name": "Energie Ladevorgang"
+      },
+      "apparent_power": {
+        "name": "Scheinleistung gesamt"
+      },
+      "reactive_power": {
+        "name": "Blindleistung gesamt"
+      },
+      "charging_state_code": {
+        "name": "Ladestatus Code"
+      },
+      "vehicle_health_code": {
+        "name": "Fahrzeugstatus Code"
+      },
+      "device_health_code": {
+        "name": "Gerätestatus Code"
+      },
+      "event_code": {
+        "name": "Ereignisnummer"
+      },
+      "web_connection_code": {
+        "name": "Webverbindung Code"
+      },
+      "current_l1": {
+        "name": "Strom L1 (SMA-Rohwert)"
+      },
+      "voltage_l1": {
+        "name": "Spannung L1"
+      },
+      "power_l1": {
+        "name": "Wirkleistung L1 (SMA-Rohwert)"
+      },
+      "apparent_power_l1": {
+        "name": "Scheinleistung L1"
+      },
+      "reactive_power_l1": {
+        "name": "Blindleistung L1"
+      },
+      "current_l2": {
+        "name": "Strom L2 (SMA-Rohwert)"
+      },
+      "voltage_l2": {
+        "name": "Spannung L2"
+      },
+      "power_l2": {
+        "name": "Wirkleistung L2 (SMA-Rohwert)"
+      },
+      "apparent_power_l2": {
+        "name": "Scheinleistung L2"
+      },
+      "reactive_power_l2": {
+        "name": "Blindleistung L2"
+      },
+      "current_l3": {
+        "name": "Strom L3 (SMA-Rohwert)"
+      },
+      "voltage_l3": {
+        "name": "Spannung L3"
+      },
+      "power_l3": {
+        "name": "Wirkleistung L3 (SMA-Rohwert)"
+      },
+      "apparent_power_l3": {
+        "name": "Scheinleistung L3"
+      },
+      "reactive_power_l3": {
+        "name": "Blindleistung L3"
+      },
+      "charging_status": {
+        "name": "Ladestatus",
+        "state": {
+          "disconnected": "Nicht verbunden",
+          "connected_idle": "Verbunden, lädt nicht",
+          "charging": "Lädt",
+          "unknown_code": "Unbekannter Statuscode"
+        }
+      },
+      "active_phases": {
+        "name": "Aktive Ladephasen"
+      },
+      "power_factor": {
+        "name": "Leistungsfaktor"
+      },
+      "charging_current_l1": {
+        "name": "Ladestrom L1"
+      },
+      "charging_current_l2": {
+        "name": "Ladestrom L2"
+      },
+      "charging_current_l3": {
+        "name": "Ladestrom L3"
+      },
+      "vehicle_health": {
+        "name": "Fahrzeugstatus",
+        "state": {
+          "ok": "OK",
+          "warning": "Warnung",
+          "error": "Fehler",
+          "unknown_code": "Unbekannter Statuscode"
+        }
+      },
+      "device_health": {
+        "name": "Gerätestatus",
+        "state": {
+          "ok": "OK",
+          "warning": "Warnung",
+          "error": "Fehler",
+          "unknown_code": "Unbekannter Statuscode"
+        }
+      },
+      "web_connection": {
+        "name": "Webverbindung",
+        "state": {
+          "ok": "OK",
+          "warning": "Warnung",
+          "error": "Fehler",
+          "unknown_code": "Unbekannter Statuscode"
+        }
+      },
+      "charging_power_l1": {
+        "name": "Ladeleistung L1"
+      },
+      "charging_power_l2": {
+        "name": "Ladeleistung L2"
+      },
+      "charging_power_l3": {
+        "name": "Ladeleistung L3"
+      },
+      "grid_power": {
+        "name": "Anlagenwirkleistung"
+      },
+      "grid_import": {
+        "name": "Netzbezug"
+      },
+      "grid_export": {
+        "name": "Netzeinspeisung"
+      },
+      "grid_reactive_power": {
+        "name": "Anlagenblindleistung"
+      },
+      "grid_frequency": {
+        "name": "Netzfrequenz"
+      },
+      "grid_displacement_factor": {
+        "name": "Verschiebungsfaktor"
+      },
+      "grid_voltage_l1": {
+        "name": "Netzspannung L1"
+      },
+      "grid_voltage_l2": {
+        "name": "Netzspannung L2"
+      },
+      "grid_voltage_l3": {
+        "name": "Netzspannung L3"
+      }
+    },
+    "binary_sensor": {
+      "vehicle_connected": {
+        "name": "Fahrzeug verbunden"
+      },
+      "vehicle_charging": {
+        "name": "Fahrzeug lädt"
+      }
+    }
+  }
+}

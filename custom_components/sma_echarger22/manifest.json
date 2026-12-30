@@ -1,0 +1,21 @@
+{
+  "domain": "sma_echarger22",
+  "name": "SMA eCharger 22",
+  "categories": [
+    "energy.ev_charging",
+    "energy.meters_monitoring"
+  ],
+  "codeowners": [
+    "@jewo1975"
+  ],
+  "config_flow": true,
+  "connectivity": [
+    "network"
+  ],
+  "documentation": "https://github.com/jewo1975/sma-echarger22-ha",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/jewo1975/sma-echarger22-ha/issues",
+  "requirements": [],
+  "version": "0.3.1"
+}

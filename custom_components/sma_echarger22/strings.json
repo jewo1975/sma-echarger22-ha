@@ -1,0 +1,229 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "SMA eCharger 22",
+        "description": "Enter the credentials of your local wallbox. In the next step you will verify its certificate. Your credentials are sent to the wallbox only after you confirm.",
+        "data": {
+          "host": "IP address / hostname",
+          "username": "SMA username",
+          "password": "SMA password",
+          "interval": "Polling interval (seconds)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reauthenticate",
+        "description": "Enter the credentials of your local wallbox. In the next step you will verify its certificate. Your credentials are sent to the wallbox only after you confirm.",
+        "data": {
+          "username": "SMA username",
+          "password": "SMA password",
+          "interval": "Polling interval (seconds)"
+        }
+      },
+      "reconfigure": {
+        "title": "Edit configuration",
+        "description": "Enter the credentials of your local wallbox. In the next step you will verify its certificate. Your credentials are sent to the wallbox only after you confirm.",
+        "data": {
+          "username": "SMA username",
+          "password": "SMA password",
+          "interval": "Polling interval (seconds)"
+        }
+      },
+      "confirm_certificate": {
+        "title": "Confirm wallbox certificate",
+        "description": "**Secure connection to wallbox {host}**\n\nThe certificate is your wallbox's digital identity. Verify it so Home Assistant does not send your credentials to the wrong device.\n\nDetected SHA-256 fingerprint:\n{fingerprint}\n\nPreviously saved fingerprint (— = none):\n{previous_fingerprint}\n\nOpen the known wallbox web interface in your browser (Firefox: padlock → connection information → view certificate). Compare the entire SHA-256 fingerprint against a trusted reference. Confirm only if it matches. If the previously saved fingerprint differs, establish why before approving the new one.\n\nCredentials are sent only after approval. Future certificate changes block access until you explicitly approve a replacement.",
+        "data": {
+          "trust_certificate": "Fingerprint verified – trust this certificate"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Connection or response failed",
+      "invalid_auth": "Authentication failed or read permission missing",
+      "invalid_input": "Invalid input",
+      "certificate_error": "Certificate verification failed or the certificate changed. Check the wallbox and repeat setup.",
+      "certificate_not_confirmed": "Certificate not confirmed; no login attempted."
+    },
+    "abort": {
+      "already_configured": "Wallbox already configured",
+      "reauth_successful": "Authentication updated",
+      "reconfigure_successful": "Configuration updated",
+      "certificate_not_confirmed": "Certificate not confirmed; no login attempted.",
+      "certificate_confirmation_expired": "Certificate confirmation expired. Please start setup again."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "charge_power": {
+        "name": "Charging power"
+      },
+      "energy_total": {
+        "name": "Total charging energy"
+      },
+      "session_energy": {
+        "name": "Charging session energy"
+      },
+      "apparent_power": {
+        "name": "Total apparent power"
+      },
+      "reactive_power": {
+        "name": "Total reactive power"
+      },
+      "charging_state_code": {
+        "name": "Charging state code"
+      },
+      "vehicle_health_code": {
+        "name": "Vehicle health code"
+      },
+      "device_health_code": {
+        "name": "Device health code"
+      },
+      "event_code": {
+        "name": "Event number"
+      },
+      "web_connection_code": {
+        "name": "Web connection code"
+      },
+      "current_l1": {
+        "name": "Current L1 (SMA raw)"
+      },
+      "voltage_l1": {
+        "name": "Voltage L1"
+      },
+      "power_l1": {
+        "name": "Active power L1 (SMA raw)"
+      },
+      "apparent_power_l1": {
+        "name": "Apparent power L1"
+      },
+      "reactive_power_l1": {
+        "name": "Reactive power L1"
+      },
+      "current_l2": {
+        "name": "Current L2 (SMA raw)"
+      },
+      "voltage_l2": {
+        "name": "Voltage L2"
+      },
+      "power_l2": {
+        "name": "Active power L2 (SMA raw)"
+      },
+      "apparent_power_l2": {
+        "name": "Apparent power L2"
+      },
+      "reactive_power_l2": {
+        "name": "Reactive power L2"
+      },
+      "current_l3": {
+        "name": "Current L3 (SMA raw)"
+      },
+      "voltage_l3": {
+        "name": "Voltage L3"
+      },
+      "power_l3": {
+        "name": "Active power L3 (SMA raw)"
+      },
+      "apparent_power_l3": {
+        "name": "Apparent power L3"
+      },
+      "reactive_power_l3": {
+        "name": "Reactive power L3"
+      },
+      "charging_status": {
+        "name": "Charging status",
+        "state": {
+          "disconnected": "Disconnected",
+          "connected_idle": "Connected, not charging",
+          "charging": "Charging",
+          "unknown_code": "Unknown status code"
+        }
+      },
+      "active_phases": {
+        "name": "Active charging phases"
+      },
+      "power_factor": {
+        "name": "Power factor"
+      },
+      "charging_current_l1": {
+        "name": "Charging current L1"
+      },
+      "charging_current_l2": {
+        "name": "Charging current L2"
+      },
+      "charging_current_l3": {
+        "name": "Charging current L3"
+      },
+      "vehicle_health": {
+        "name": "Vehicle health",
+        "state": {
+          "ok": "OK",
+          "warning": "Warning",
+          "error": "Error",
+          "unknown_code": "Unknown status code"
+        }
+      },
+      "device_health": {
+        "name": "Device health",
+        "state": {
+          "ok": "OK",
+          "warning": "Warning",
+          "error": "Error",
+          "unknown_code": "Unknown status code"
+        }
+      },
+      "web_connection": {
+        "name": "Web connection",
+        "state": {
+          "ok": "OK",
+          "warning": "Warning",
+          "error": "Error",
+          "unknown_code": "Unknown status code"
+        }
+      },
+      "charging_power_l1": {
+        "name": "Charging power L1"
+      },
+      "charging_power_l2": {
+        "name": "Charging power L2"
+      },
+      "charging_power_l3": {
+        "name": "Charging power L3"
+      },
+      "grid_power": {
+        "name": "Grid active power"
+      },
+      "grid_import": {
+        "name": "Grid import"
+      },
+      "grid_export": {
+        "name": "Grid export"
+      },
+      "grid_reactive_power": {
+        "name": "Grid reactive power"
+      },
+      "grid_frequency": {
+        "name": "Grid frequency"
+      },
+      "grid_displacement_factor": {
+        "name": "Grid displacement factor"
+      },
+      "grid_voltage_l1": {
+        "name": "Grid voltage L1"
+      },
+      "grid_voltage_l2": {
+        "name": "Grid voltage L2"
+      },
+      "grid_voltage_l3": {
+        "name": "Grid voltage L3"
+      }
+    },
+    "binary_sensor": {
+      "vehicle_connected": {
+        "name": "Vehicle connected"
+      },
+      "vehicle_charging": {
+        "name": "Vehicle charging"
+      }
+    }
+  }
+}

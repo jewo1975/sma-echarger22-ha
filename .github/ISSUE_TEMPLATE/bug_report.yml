@@ -1,0 +1,22 @@
+name: Bug report
+description: Report a problem with the integration
+title: "[Bug]: "
+body:
+  - type: input
+    id: versions
+    attributes:
+      label: Home Assistant, integration and wallbox firmware versions
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened and what did you expect?
+      description: Do not include passwords, access tokens, cookies, IP addresses, certificate fingerprints or other private information. For security reports use the private security reporting route.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Redacted logs and diagnostics
+      description: Remove any personal or identifying information before posting.
